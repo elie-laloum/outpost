@@ -1,0 +1,26 @@
+# GitLab Workspaces : environnement de dev en un clic (éditeur web, SSH, Duo).
+# Généré par infrastructure/devfiles (scripts/gen-devfile.py) ; images et variantes : voir son README.
+schemaVersion: 2.2.0
+components:
+  - name: outpost
+    attributes:
+      gl/inject-editor: true
+    container:
+      image: registry.gitlab.elielaloum.com/infrastructure/devfiles/node:latest
+      env:
+        - name: REDIS_URL
+          value: redis://localhost:6379
+      endpoints:
+        - name: http-3000
+          targetPort: 3000
+  # Redis : localhost:6379, sans mot de passe ni persistance.
+  - name: redis
+    attributes:
+      overrideCommand: false
+    container:
+      image: redis:8-alpine
+      args: ["redis-server", "--save", "", "--appendonly", "no"]
+      cpuRequest: 25m
+      cpuLimit: 250m
+      memoryRequest: 64Mi
+      memoryLimit: 256Mi
